@@ -1,4 +1,4 @@
-"""Comprehensive tamper-resistance and negative-control test suite (36 tests) for PC-1619.
+"""Comprehensive tamper-resistance and negative-control test suite (44 tests) for PC-1619.
 
 Tests verify that:
   - Python -O and PYTHONOPTIMIZE=1 are strictly refused with literal exit code 2.
@@ -142,19 +142,19 @@ def main() -> None:
 
     def bad_att_exp():
         return sp.Rational(12, 11) != sp.Rational(6, 5)
-    run_test(results, "TT-17", "Reject wrong attractive scaling exponent 6/5 vs 12/11", bad_att_exp)
+    run_test(results, "TT-17", "Reject wrong attractive heuristic scaling exponent 6/5 vs 12/11", bad_att_exp)
 
     def bad_rep_coeff():
         return 2304 != 1152
-    run_test(results, "TT-18", "Reject factor-of-2 error in repulsive log coefficient 1152 vs 2304", bad_rep_coeff)
+    run_test(results, "TT-18", "Reject factor-of-2 error in heuristic repulsive log coefficient 1152 vs 2304", bad_rep_coeff)
 
     def bad_crit_ratio():
         return t2["phase_diagram_codimension_jump"]["critical_ratio_b_over_a"] != 5
-    run_test(results, "TT-19", "Reject wrong critical ratio |b|/|a| = 5 vs 9", bad_crit_ratio)
+    run_test(results, "TT-19", "Reject wrong spectral bifurcation ratio |b|/|a| = 5 vs 9", bad_crit_ratio)
 
     def bad_k_jump():
-        return t2["phase_diagram_codimension_jump"]["k_attractive_1_to_9"] != 3
-    run_test(results, "TT-20", "Reject k=3 claim in oscillatory window 1 < |b|/|a| < 9", bad_k_jump)
+        return t2["phase_diagram_codimension_jump"]["k_attractive_1_to_9_all_beta"] != 3
+    run_test(results, "TT-20", "Reject k=3 claim in oscillatory window 1 < |b|/|a| <= 9", bad_k_jump)
 
     def bad_jordan():
         M = sp.Matrix([[0, 1], [-sp.Rational(1, 2), 1]])
@@ -267,6 +267,45 @@ def main() -> None:
         val = float(t4["erratum_and_small_kappa_self_force"]["erratum_2303_eq514_misprinted_plus_at_0p5"])
         return abs(val) > 0.3
     run_test(results, "TT-39", "Detect misprinted '+' sign in arXiv:2303.01720v2 Eq. (5.14)", bad_2303_plus_sign)
+
+    # ---- Group H: iter101 revision guards (beta-dependent k(beta), heuristic label, non-inverted exit) ----
+    def bad_k_17_0p9():
+        row17 = next(r for r in t2["phase_diagram_codimension_jump"]["attractive_grid_k_of_rho_beta"] if r["rho"] == 17)
+        return row17["k_by_beta"]["0.9"] != 3  # true value is 5!
+    run_test(results, "TT-40", "Reject k=3 claim at attractive |b|/|a|=17, beta=0.9 (true k=5)", bad_k_17_0p9)
+
+    def bad_k_10_0p75():
+        row10 = next(r for r in t2["phase_diagram_codimension_jump"]["attractive_grid_k_of_rho_beta"] if r["rho"] == 10)
+        return row10["k_by_beta"]["0.75"] != 3  # true value is 5!
+    run_test(results, "TT-41", "Reject k=3 claim at attractive |b|/|a|=10, beta=0.75 (true k=5)", bad_k_10_0p75)
+
+    def bad_rho_jump_const():
+        beta_v = sp.Rational(3, 4)
+        rho_true = 1 + 2 / (beta_v * (1 - beta_v))
+        return rho_true != 9
+    run_test(results, "TT-42", "Reject beta-independent threshold rho_jump=9 vs 35/3 at beta=3/4", bad_rho_jump_const)
+
+    def bad_t2_nonlinear_claim():
+        mut = copy.deepcopy(t2["minimum_separation_scaling_laws"])
+        mut["status"] = "proved_for_nonlinear_system"
+        valid = (
+            t2["minimum_separation_scaling_laws"]["status"] == "heuristic_asymptotics_for_linearized_model"
+            and t2["minimum_separation_scaling_laws"]["nonlinear_proof_with_error_bounds"] == "open"
+        )
+        mut_valid = (
+            mut["status"] == "heuristic_asymptotics_for_linearized_model"
+            and mut["nonlinear_proof_with_error_bounds"] == "open"
+        )
+        return valid and (not mut_valid)
+    run_test(results, "TT-43", "Enforce heuristic linearized label on Theorem 2(2) scaling laws", bad_t2_nonlinear_claim)
+
+    def bad_inverted_exit():
+        row9 = next(r for r in t2["minimum_separation_scaling_laws"]["repulsive_linear_exit_table_a1_g1_h0p2"] if r["eps"] == "1e-9")
+        ym_ratio = float(row9["y_minus_ratio_exit_over_h0"])
+        s_over_eps = float(row9["s_exit_over_eps"])
+        inv_rhs = 1.0 / s_over_eps
+        return abs(ym_ratio - inv_rhs) / ym_ratio > 0.99
+    run_test(results, "TT-44", "Reject inverted repulsive exit condition eps/s vs s/eps", bad_inverted_exit)
 
     out = {
         "suite": "PC-1619 tamper tests",

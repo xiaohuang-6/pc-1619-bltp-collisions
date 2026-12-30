@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "rejected": 39,
+  "rejected": 44,
   "suite": "PC-1619 tamper tests",
   "tests": [
     {
@@ -84,22 +84,22 @@
       "rejected": true
     },
     {
-      "description": "Reject wrong attractive scaling exponent 6/5 vs 12/11",
+      "description": "Reject wrong attractive heuristic scaling exponent 6/5 vs 12/11",
       "id": "TT-17",
       "rejected": true
     },
     {
-      "description": "Reject factor-of-2 error in repulsive log coefficient 1152 vs 2304",
+      "description": "Reject factor-of-2 error in heuristic repulsive log coefficient 1152 vs 2304",
       "id": "TT-18",
       "rejected": true
     },
     {
-      "description": "Reject wrong critical ratio |b|/|a| = 5 vs 9",
+      "description": "Reject wrong spectral bifurcation ratio |b|/|a| = 5 vs 9",
       "id": "TT-19",
       "rejected": true
     },
     {
-      "description": "Reject k=3 claim in oscillatory window 1 < |b|/|a| < 9",
+      "description": "Reject k=3 claim in oscillatory window 1 < |b|/|a| <= 9",
       "id": "TT-20",
       "rejected": true
     },
@@ -197,7 +197,32 @@
       "description": "Detect misprinted '+' sign in arXiv:2303.01720v2 Eq. (5.14)",
       "id": "TT-39",
       "rejected": true
+    },
+    {
+      "description": "Reject k=3 claim at attractive |b|/|a|=17, beta=0.9 (true k=5)",
+      "id": "TT-40",
+      "rejected": true
+    },
+    {
+      "description": "Reject k=3 claim at attractive |b|/|a|=10, beta=0.75 (true k=5)",
+      "id": "TT-41",
+      "rejected": true
+    },
+    {
+      "description": "Reject beta-independent threshold rho_jump=9 vs 35/3 at beta=3/4",
+      "id": "TT-42",
+      "rejected": true
+    },
+    {
+      "description": "Enforce heuristic linearized label on Theorem 2(2) scaling laws",
+      "id": "TT-43",
+      "rejected": true
+    },
+    {
+      "description": "Reject inverted repulsive exit condition eps/s vs s/eps",
+      "id": "TT-44",
+      "rejected": true
     }
   ],
-  "total": 39
+  "total": 44
 }

@@ -60,64 +60,186 @@
     "attractive_h_turn_exponent_float": "0.36363636363636363636",
     "attractive_r_min_exponent": "12/11",
     "attractive_r_min_exponent_float": "1.0909090909090909091",
+    "attractive_y_over_s_turnaround_exponent": "2/11",
+    "nonlinear_proof_with_error_bounds": "open",
+    "repulsive_exit_condition_corrected": "y_-(h_exit) = (1 + o(1)) * s(h_exit) / (2 * eps * y_+'(h_0)) (~ 2 * y_-(h_0) * s(h_exit) / eps for y'(h_0)=0; ~ y_-(h_0) * s(h_exit) / eps for pure y_- mode)",
     "repulsive_h_exit_leading": "4 * c / (ln(1/eps))^2 = 24 * |a| / (g1 * (ln(1/eps))^2)",
+    "repulsive_h_exit_subleading": "(4*c / L^2) * (1 + (9*ln(L) - 2*C0)/L + O((ln(L)/L)^2))",
     "repulsive_linear_exit_table_a1_g1_h0p2": [
       {
         "eps": "1e-6",
         "h_exit_exact_lin": "0.0852091251939",
         "log_scaled_r": "716.982744905",
         "r_exit_exact_lin": "0.000103111491621",
-        "r_exit_leading_asym": "0.000331345319512"
+        "r_exit_leading_asym": "0.000331345319512",
+        "r_exit_subleading_asym": "-0.000218312548847",
+        "ratio_exact_over_leading": "0.31119043",
+        "ratio_exact_over_subleading": "-0.47231134",
+        "s_exit_over_eps": "103.111491621",
+        "y_minus_ratio_exit_over_h0": "181.500884412"
       },
       {
         "eps": "1e-9",
         "h_exit_exact_lin": "0.0478836732493",
         "log_scaled_r": "1449.30674768",
         "r_exit_exact_lin": "1.82983160868e-5",
-        "r_exit_leading_asym": "2.90893010271e-5"
+        "r_exit_leading_asym": "2.90893010271e-5",
+        "r_exit_subleading_asym": "1.22862252151e-5",
+        "ratio_exact_over_leading": "0.62903939",
+        "ratio_exact_over_subleading": "1.4893359",
+        "s_exit_over_eps": "18298.3160868",
+        "y_minus_ratio_exit_over_h0": "32209.4123631"
       },
       {
         "eps": "1e-11",
         "h_exit_exact_lin": "0.0347750787367",
         "log_scaled_r": "1850.56080144",
         "r_exit_exact_lin": "7.00895248066e-6",
-        "r_exit_leading_asym": "8.72634203799e-6"
+        "r_exit_leading_asym": "8.72634203799e-6",
+        "r_exit_subleading_asym": "6.46884988171e-6",
+        "ratio_exact_over_leading": "0.80319479",
+        "ratio_exact_over_subleading": "1.0834928",
+        "s_exit_over_eps": "700895.248066",
+        "y_minus_ratio_exit_over_h0": "1233743.25601"
       },
       {
         "eps": "1e-15",
         "h_exit_exact_lin": "0.0204233723188",
         "log_scaled_r": "2410.30943074",
         "r_exit_exact_lin": "1.41981288613e-6",
-        "r_exit_leading_asym": "1.35719042872e-6"
+        "r_exit_leading_asym": "1.35719042872e-6",
+        "r_exit_subleading_asym": "1.42877564496e-6",
+        "ratio_exact_over_leading": "1.0461412",
+        "ratio_exact_over_subleading": "0.99372697",
+        "s_exit_over_eps": "1419812886.13",
+        "y_minus_ratio_exit_over_h0": "2499210228.48"
       },
       {
         "eps": "1e-20",
         "h_exit_exact_lin": "0.0120623729592",
         "log_scaled_r": "2790.10863358",
         "r_exit_exact_lin": "2.92514235821e-7",
-        "r_exit_leading_asym": "2.41550737924e-7"
+        "r_exit_leading_asym": "2.41550737924e-7",
+        "r_exit_subleading_asym": "2.9184792025e-7",
+        "ratio_exact_over_leading": "1.2109846",
+        "ratio_exact_over_subleading": "1.0022831",
+        "s_exit_over_eps": "2.92514235821e+13",
+        "y_minus_ratio_exit_over_h0": "5.14895009954e+13"
+      },
+      {
+        "eps": "1e-50",
+        "h_exit_exact_lin": "0.00199683174781",
+        "log_scaled_r": "3090.20525458",
+        "r_exit_exact_lin": "1.32700686148e-9",
+        "r_exit_leading_asym": "9.89391822538e-10",
+        "r_exit_subleading_asym": "1.2844067649e-9",
+        "ratio_exact_over_leading": "1.3412349",
+        "ratio_exact_over_subleading": "1.0331671",
+        "s_exit_over_eps": "1.32700686148e+41",
+        "y_minus_ratio_exit_over_h0": "2.33584943048e+41"
+      },
+      {
+        "eps": "1e-100",
+        "h_exit_exact_lin": "0.000488767578325",
+        "log_scaled_r": "2900.34760882",
+        "r_exit_exact_lin": "1.94605862541e-11",
+        "r_exit_leading_asym": "1.54592472272e-11",
+        "r_exit_subleading_asym": "1.90205496883e-11",
+        "ratio_exact_over_leading": "1.2588314",
+        "ratio_exact_over_subleading": "1.0231348",
+        "s_exit_over_eps": "1.94605862541e+89",
+        "y_minus_ratio_exit_over_h0": "3.42552858151e+89"
       }
     ],
-    "repulsive_r_min_leading": "2304 * |a|^3 / (g1^2 * (ln(1/eps))^6)"
+    "repulsive_r_min_leading": "2304 * |a|^3 / (g1^2 * (ln(1/eps))^6)",
+    "repulsive_r_min_subleading": "(2304*|a|^3 / (g1^2 * L^6)) * (1 + (27*ln(L) - 6*C0)/L + O((ln(L)/L)^2))",
+    "repulsive_subleading_C0_a1_g1_h0p2": "15.6357464034619",
+    "status": "heuristic_asymptotics_for_linearized_model",
+    "two_yplus_prime_yminus_at_h0_0p2": "0.5681046235948122"
   },
   "phase_diagram_codimension_jump": {
     "attractive_L_perp": "-2*|a| / (|b| - |a|)",
     "attractive_discriminant": "(|b| - 9*|a|) / (|b| - |a|)",
+    "attractive_grid_k_of_rho_beta": [
+      {
+        "L_perp": "-1/2",
+        "k_by_beta": {
+          "0.6": 5,
+          "0.75": 5,
+          "0.9": 5
+        },
+        "lambda_plus_re": "0.5",
+        "rho": 5
+      },
+      {
+        "L_perp": "-1/4",
+        "k_by_beta": {
+          "0.6": 5,
+          "0.75": 5,
+          "0.9": 5
+        },
+        "lambda_plus_re": "0.5",
+        "rho": 9
+      },
+      {
+        "L_perp": "-2/9",
+        "k_by_beta": {
+          "0.6": 3,
+          "0.75": 5,
+          "0.9": 5
+        },
+        "lambda_plus_re": "0.666666666667",
+        "rho": 10
+      },
+      {
+        "L_perp": "-1/8",
+        "k_by_beta": {
+          "0.6": 3,
+          "0.75": 3,
+          "0.9": 5
+        },
+        "lambda_plus_re": "0.853553390593",
+        "rho": 17
+      },
+      {
+        "L_perp": "-1/12",
+        "k_by_beta": {
+          "0.6": 3,
+          "0.75": 3,
+          "0.9": 3
+        },
+        "lambda_plus_re": "0.908248290464",
+        "rho": 25
+      }
+    ],
     "attractive_r_eq": "(|b| - |a|) / 2",
     "critical_ratio_b_over_a": 9,
-    "hausdorff_codim_att_1_to_9": ">= 4 (k-1 = 4)",
-    "hausdorff_codim_att_gt_9": ">= 2 (k-1 = 2)",
+    "critical_ratio_meaning": "real-to-complex Jordan-block bifurcation and jump of min_{beta in (1/2,1)} k(beta) from 3 to 5; NOT a bound preventing k=5 for |b|>9|a|",
+    "hausdorff_codim_note": "In #14242, k=5 (Hausdorff codim >= 4 in the 5D vacuum slice) is achievable for ALL attractive |b| > |a| by taking beta in (lambda_+, 1) when |b| > 9|a| (with window width 1 - lambda_+ ~ 2|a|/|b| -> 0 as |b|/|a| -> inf). Only min_beta k(beta) jumps from 3 to 5 at |b| = 9|a|.",
     "jordan_block_at_9": "[[1/2, 1], [0, 1/2]]",
-    "k_attractive_1_to_9": 5,
-    "k_attractive_gt_9": 3,
-    "k_repulsive_b_gt_a": 3,
-    "k_repulsive_b_lt_a_branch2": 3,
+    "k_attractive_10_beta_0p75": 5,
+    "k_attractive_17_beta_0p75": 3,
+    "k_attractive_17_beta_0p90": 5,
+    "k_attractive_1_to_9_all_beta": 5,
+    "k_attractive_25_beta_0p95": 5,
+    "k_attractive_gt_9_depends_on_beta": true,
+    "k_repulsive_b_gt_a_all_beta": 3,
+    "k_repulsive_b_lt_a_branch2_all_beta": 3,
+    "lambda_plus_at_b_eq_17a": "0.85355339059327376220",
     "lambda_plus_rep_b_eq_0p9a": "5.000000000000000000000000",
+    "max_beta_k_attractive_gt_9": 5,
+    "min_beta_k_attractive_gt_9": 3,
     "omega_at_b_eq_5a": "0.50000000000000000000",
     "repulsive_branch1_L_perp": "2*a / (|b| + a)",
     "repulsive_branch1_r_eq": "(|b| + a) / 2",
     "repulsive_branch2_L_perp": "2*a / (a - |b|)",
-    "repulsive_branch2_r_eq": "(a - |b|) / 2"
+    "repulsive_branch2_r_eq": "(a - |b|) / 2",
+    "rho_jump_formula": "1 + 2 / (beta * (1 - beta))",
+    "rho_jump_samples": {
+      "0.6": "28/3 (9.333333)",
+      "0.75": "35/3 (11.666667)",
+      "0.9": "209/9 (23.222222)"
+    }
   },
   "theorem": "T2"
 }

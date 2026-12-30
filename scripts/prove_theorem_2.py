@@ -1,6 +1,7 @@
 """Theorem 2: Exact Bessel transverse normal-mode solutions on the grazing branch,
-constant Wronskians, super-exponential vs algebraic minimum-separation scaling laws,
-and the exact |b| = 9|a| codimension jump (k=3 -> k=5) unifying the phase diagram.
+constant Wronskians, heuristic linearized minimum-separation asymptotics (with exact
+linearized repulsive exit expansion), and the exact beta-dependent transverse spectrum
+plus |b| = 9|a| real-to-complex bifurcation (N=2, |b| != |a|).
 """
 from __future__ import annotations
 
@@ -123,10 +124,18 @@ def verify_bessel_normal_modes() -> dict:
 
 
 def verify_scaling_laws() -> dict:
-    """Exact repulsive logarithmic law r_min ~ (ln(1/eps))^{-6} vs attractive algebraic law r_min ~ eps^{12/11}."""
-    # Repulsive exit condition: eps * (h / h0)^{3/4} * exp(2 sqrt(c) (h^{-1/2} - h0^{-1/2})) = (g1/6) h^3
-    # Leading asymptotics as eps -> 0: 2 sqrt(c / h_exit) ~ ln(1/eps) => h_exit ~ 4 c / (ln(1/eps))^2
-    # => r_min ~ (g1/6) h_exit^3 ~ (g1/6) (4 c)^3 / (ln(1/eps))^6 = (2304 |a|^3 / g1^2) / (ln(1/eps))^6!
+    """Heuristic minimum-separation asymptotics for the linearized critical-Stark model.
+
+    Proving these minimum-separation laws with error bounds for the full coupled
+    nonlinear 2D ODE remains open. For the linearized repulsive equation
+    y''(h) = (c/h^3) y(h) with y(h0) = eps, y'(h0) = 0, exact projection onto the
+    fundamental basis y_+ = sqrt(h) K_1(u), y_- = sqrt(h) I_1(u) (W(y_+, y_-) = -1/2)
+    gives A = -eps y_+'(h0) / W(y_+, y_-) = 2 eps y_+'(h0), so the linearized exit
+    condition y_lin(h_exit) = s(h_exit) reads (not inverted):
+        y_-(h_exit) = (1 + o(1)) * s(h_exit) / (2 * eps * y_+'(h0))
+    (which behaves as ~ 2 y_-(h0) s(h_exit) / eps since 2 y_+'(h0) y_-(h0) -> 1/2
+    for large u0, or ~ y_-(h0) s(h_exit) / eps for a pure y_- perturbation).
+    """
     a_abs, g1 = sp.symbols("a_abs g1", positive=True)
     c = 6 * a_abs / g1
     L = sp.symbols("L", positive=True)  # L = ln(1/eps)
@@ -134,37 +143,54 @@ def verify_scaling_laws() -> dict:
     r_rep = sp.simplify((g1 / 6) * h_rep**3)
     require(sp.simplify(r_rep - 2304 * a_abs**3 / (g1**2 * L**6)) == 0, "Repulsive r_min coeff mismatch")
 
-    # Attractive turnaround scaling:
-    # Initial perturbation dx2 = eps at h0 => initial energy E0 ~ (1/2) (|a| / s0) eps^2, action I0 = E0 / w0 ~ eps^2 h0^{-3/2}.
-    # Along grazing curve, A(h)^2 ~ 2 I0 / w(h) = 2 I0 (s / |a|)^{1/2} ~ h^{3/2} I0.
-    # Feedback into s'': |a| A(h)^2 / (2 s^2) ~ |a| * h^{3/2} I0 / h^6 = I0 h^{-9/2}.
-    # Balance against g1 h: I0 h^{-9/2} = g1 h => h^{11/2} ~ I0 / g1 ~ eps^2 => h_turn ~ eps^{4/11}!
-    # => r_min ~ (g1/6) h_turn^3 ~ eps^{12/11}!
-    eps, p_exp = sp.symbols("eps p_exp", positive=True)
+    # Verify subleading linearized repulsive exit coefficient:
+    # A * (4*pi)^(-1/2) c^(-1/4) h^(3/4) exp(2 sqrt(c/h)) = (g1/6) h^3
+    # => 2 sqrt(c/h) = L + (9/4) ln(h) + const = L - (9/2) ln(L) + C0 + o(1)
+    # => h = (4c/L^2) * (1 + (9 ln L - 2 C0)/L + O((ln L / L)^2))
+    # => r = (g1/6) h^3 = (2304 |a|^3 / (g1^2 L^6)) * (1 + (27 ln L - 6 C0)/L + O((ln L / L)^2)).
+    x_s = sp.symbols("x_s")
+    h_rel_err = sp.series((1 - x_s) ** (-2), x_s, 0, 2).removeO()
+    r_rel_err = sp.series((1 - x_s) ** (-6), x_s, 0, 2).removeO()
+    require(h_rel_err == 1 + 2 * x_s, f"Unexpected h_rel_err: {h_rel_err}")
+    require(r_rel_err == 1 + 6 * x_s, f"Unexpected r_rel_err: {r_rel_err}")
+
+    # Heuristic attractive adiabatic-invariant scaling (linearized oscillator envelope):
+    # Initial perturbation dx2 = eps, dv2 = 0 at h0 => E0 = (1/2) w0^2 eps^2 = (c/(2 h0^3)) eps^2,
+    # action I0 = E0 / w0 = (1/2) c^(1/2) h0^(-3/2) eps^2.
+    # Adiabatic envelope A(h)^2 ~ 2 I0 / w(h) = 2 I0 c^(-1/2) h^(3/2).
+    # Time-averaged feedback into s'': <|a| y^2 / (2 s^2)> = |a| A(h)^2 / (4 s^2)
+    #   ~ 18 |a| c^(-1/2) g1^(-2) I0 h^(-9/2).
+    # Balancing against g1 h: h^(11/2) ~ eps^2 => h_turn ~ eps^(4/11) => r_min ~ eps^(12/11).
+    # At turnaround, y/s ~ eps * h_turn^(3/4 - 3) = eps^(2/11) << 1.
+    p_exp = sp.symbols("p_exp", positive=True)
     feedback_exp = sp.Rational(3, 2) - 6  # = -9/2
     h_turn_exp = sp.solve(sp.Eq(2 + feedback_exp * p_exp, p_exp), p_exp)[0]
     require(h_turn_exp == sp.Rational(4, 11), f"h_turn exponent mismatch: {h_turn_exp}")
     r_att_exp = 3 * h_turn_exp
     require(r_att_exp == sp.Rational(12, 11), f"r_att exponent mismatch: {r_att_exp}")
+    y_over_s_exp = 1 + (sp.Rational(3, 4) - 3) * h_turn_exp
+    require(y_over_s_exp == sp.Rational(2, 11), f"y/s turnaround exponent mismatch: {y_over_s_exp}")
 
-    # Repulsive exact solution of y_-(h) / y_-(h0) = s(h) / eps using 80-dps mpmath for eps = 1e-6, 1e-9, 1e-11, 1e-15, 1e-20
-    # (for |a|=1, g1=1, c=6, h0=0.2)
+    # Exact linearized repulsive exit solution of 2 eps y_+'(h0) y_-(h) = s(h)
+    # (for |a|=1, g1=1, c=6, h0=0.2) using 80-dps mpmath.
     cm, g1m, h0m = mp.mpf("6"), mp.mpf("1"), mp.mpf("0.2")
-    y_plus_h0 = mp.sqrt(h0m) * mp.besselk(1, 2 * mp.sqrt(cm / h0m))
     y_minus_h0 = mp.sqrt(h0m) * mp.besseli(1, 2 * mp.sqrt(cm / h0m))
-    # Also exact initial projection onto I_1 when dx2=eps, dv2=0 at h0:
-    # eps = A y_-(h0) + B y_+(h0), 0 = A y_-'(h0) + B y_+'(h0) => A = -eps y_+'(h0) / W(y_+, y_-) = 2 eps y_+'(h0)
     fK6 = lambda x: mp.sqrt(x) * mp.besselk(1, 2 * mp.sqrt(cm / x))
     dK_h0 = mp.diff(fK6, h0m)
+    require(dK_h0 > 0, "dK/dh should be positive as K_1(2 sqrt(c/h)) increases with h")
+    two_yp_ym_h0 = 2 * dK_h0 * y_minus_h0
+    C0_sub = mp.log(
+        (g1m / 6) * mp.sqrt(4 * mp.pi) * cm ** mp.mpf("0.25") / (2 * dK_h0) * (4 * cm) ** mp.mpf("2.25")
+    )
+
     rep_table = []
-    for log10_e in [6, 9, 11, 15, 20]:
+    for log10_e in [6, 9, 11, 15, 20, 50, 100]:
         em = mp.mpf(10) ** (-log10_e)
-        A_coeff = 2 * em * dK_h0  # note dK_h0 < 0? check sign! K_1 decays as h->0 so dK/dh > 0!
-        eq_fn = lambda hv: abs(A_coeff) * mp.sqrt(hv) * mp.besseli(1, 2 * mp.sqrt(cm / hv)) - (g1m / 6) * hv**3
-        # Bisection on (1e-6, h0m)
+        A_coeff = 2 * em * dK_h0
+        eq_fn = lambda hv: A_coeff * mp.sqrt(hv) * mp.besseli(1, 2 * mp.sqrt(cm / hv)) - (g1m / 6) * hv**3
         lo, hi = mp.mpf("1e-6"), mp.mpf("0.18")
-        # ensure eq_fn(lo) > 0 and eq_fn(hi) < 0
-        for _ in range(120):
+        require(eq_fn(lo) > 0 and eq_fn(hi) < 0, f"Bisection bracket failed at eps=1e-{log10_e}")
+        for _ in range(260):
             mid = (lo + hi) / 2
             if eq_fn(mid) > 0:
                 lo = mid
@@ -172,24 +198,41 @@ def verify_scaling_laws() -> dict:
                 hi = mid
         he = (lo + hi) / 2
         re = (g1m / 6) * he**3
+        ym_he = mp.sqrt(he) * mp.besseli(1, 2 * mp.sqrt(cm / he))
         Lm = -mp.log(em)
         r_asym = 2304 / (Lm**6)
+        r_sub = r_asym * (1 + (27 * mp.log(Lm) - 6 * C0_sub) / Lm)
         rep_table.append({
             "eps": f"1e-{log10_e}",
             "h_exit_exact_lin": mp.nstr(he, 12),
             "r_exit_exact_lin": mp.nstr(re, 12),
             "r_exit_leading_asym": mp.nstr(r_asym, 12),
+            "r_exit_subleading_asym": mp.nstr(r_sub, 12),
+            "ratio_exact_over_leading": mp.nstr(re / r_asym, 8),
+            "ratio_exact_over_subleading": mp.nstr(re / r_sub, 8),
             "log_scaled_r": mp.nstr(re * Lm**6, 12),
+            "y_minus_ratio_exit_over_h0": mp.nstr(ym_he / y_minus_h0, 12),
+            "s_exit_over_eps": mp.nstr(re / em, 12),
         })
 
-    # Verify W(y_+, y_-) = -1/2 sign gives |A_coeff| > 0 when dx2=eps, dv2=0
-    require(dK_h0 > 0, "dK/dh should be positive as K_1(2 sqrt(c/h)) increases with h")
+    # Verify subleading correction improves accuracy markedly at eps = 1e-100
+    r100 = rep_table[-1]
+    require(abs(mp.mpf(r100["ratio_exact_over_subleading"]) - 1) < mp.mpf("0.05"),
+            f"Subleading exit mismatch at 1e-100: {r100}")
 
     return {
+        "status": "heuristic_asymptotics_for_linearized_model",
+        "nonlinear_proof_with_error_bounds": "open",
+        "repulsive_exit_condition_corrected": "y_-(h_exit) = (1 + o(1)) * s(h_exit) / (2 * eps * y_+'(h_0)) (~ 2 * y_-(h_0) * s(h_exit) / eps for y'(h_0)=0; ~ y_-(h_0) * s(h_exit) / eps for pure y_- mode)",
+        "two_yplus_prime_yminus_at_h0_0p2": mp.nstr(two_yp_ym_h0, 16),
+        "repulsive_subleading_C0_a1_g1_h0p2": mp.nstr(C0_sub, 16),
         "repulsive_h_exit_leading": "4 * c / (ln(1/eps))^2 = 24 * |a| / (g1 * (ln(1/eps))^2)",
+        "repulsive_h_exit_subleading": "(4*c / L^2) * (1 + (9*ln(L) - 2*C0)/L + O((ln(L)/L)^2))",
         "repulsive_r_min_leading": "2304 * |a|^3 / (g1^2 * (ln(1/eps))^6)",
+        "repulsive_r_min_subleading": "(2304*|a|^3 / (g1^2 * L^6)) * (1 + (27*ln(L) - 6*C0)/L + O((ln(L)/L)^2))",
         "attractive_h_turn_exponent": "4/11",
         "attractive_r_min_exponent": "12/11",
+        "attractive_y_over_s_turnaround_exponent": "2/11",
         "attractive_h_turn_exponent_float": arb_to_str(flint.arb(4) / 11, 20),
         "attractive_r_min_exponent_float": arb_to_str(flint.arb(12) / 11, 20),
         "repulsive_linear_exit_table_a1_g1_h0p2": rep_table,
@@ -197,100 +240,142 @@ def verify_scaling_laws() -> dict:
 
 
 def verify_phase_diagram_codimension_jump() -> dict:
-    """Exact spectral pairing & codimension jump k=3 -> k=5 at |b| = 9|a| (attractive, |b| > |a|).
+    """Exact beta-dependent transverse spectrum for N=2, |b| != |a|, and |b|=9|a| bifurcation.
 
-    For N=2 comoving pair with |b| > |a|:
-      2 b_12 = a * b_hat_12 + b.
-      In the physical branch |b_12| = (|b| + a) / 2 > 0 (so b_hat_12 = +b_hat for a < 0 and |b_12| = (|b|-|a|)/2;
-      for a > 0, 2 b_12 = (|b| - a) b_hat, so |b_12| = (|b| - a)/2).
-      In BOTH signs, |b_12| = (|b| - |a|) / 2? WAIT: CHECK a < 0!
-      If a = -|a| < 0 and b_12 = +r b_hat (r > 0): 2r = -|a| + |b| => r = (|b| - |a|) / 2 > 0!
-      If a = +|a| > 0 and b_12 = +r b_hat (r > 0): 2r = +|a| + |b| => r = (|b| + |a|) / 2 > 0!
-      WHOA! GOOD CATCH! Verify BOTH branches for a > 0!
-      For a > 0 and b = |b| b_hat with |b| > a:
-        Branch 1: b_hat_12 = +b_hat => 2 r = |b| + a => r = (|b| + a) / 2 > 0!
-        Branch 2: b_hat_12 = -b_hat => -2 r = -a + |b| => r = (a - |b|) / 2 < 0 (IMPOSSIBLE for |b| > a!).
-      So for a > 0, |b| > a: |b_12| = (|b| + a) / 2, and L_perp = +2a / (|b| + a) in (0, 1)!
-      For a < 0, |b| > |a|: |b_12| = (|b| - |a|) / 2, and L_perp = -2|a| / (|b| - |a|) < 0!
-      (For a > 0, |b| < a: Branch 1 gives r = (a + |b|)/2 > 0 AND Branch 2 gives r = (a - |b|)/2 > 0 — two branches, both with L_perp > 0!)
+    In #14242, beta may be chosen freely in (1/2, 1) avoiding Re(sigma(M_*)).
+    For L = diag(0, L_perp, L_perp), the longitudinal block gives lambda in {0, 1},
+    contributing 1 mode to Pi_+(beta) for all beta in (1/2, 1).
+    Each transverse block satisfies lambda^2 - lambda - L_perp = 0:
+      - Attractive (a < 0, |b| > |a|): |b_12| = (|b|-|a|)/2, L_perp = -2|a|/(|b|-|a|),
+        discriminant = (|b|-9|a|)/(|b|-|a|).
+          * 1 < |b|/|a| < 9: complex roots 1/2 +- i omega => k(beta) = 5 for ALL beta in (1/2, 1).
+          * |b|/|a| = 9: defective Jordan block [[1/2, 1], [0, 1/2]] => k(beta) = 5 for ALL beta in (1/2, 1).
+          * |b|/|a| > 9: real roots 0 < lambda_- < 1/2 < lambda_+ < 1.
+              k(beta) = 3 iff beta in (1/2, lambda_+) (i.e. |b|/|a| > rho_jump(beta)),
+              k(beta) = 5 iff beta in (lambda_+, 1) (i.e. |b|/|a| < rho_jump(beta)),
+              where rho_jump(beta) = 1 + 2 / (beta * (1 - beta)).
+        Hence k = 5 (codim >= 4 in the 5D vacuum slice) is achievable in #14242 for EVERY
+        attractive |b| > |a| by choosing beta in (lambda_+, 1). At |b| = 9|a|, only the
+        minimal admissible dimension min_beta k(beta) jumps from 3 to 5 (and for beta=3/4
+        specifically, the jump occurs at |b|/|a| = 35/3, not 9).
+      - Repulsive branch 1 (a > 0, |b| > a): |b_12| = (|b|+a)/2, L_perp = 2a/(|b|+a) in (0, 1)
+        => lambda_- < 0 < 1 < lambda_+ => k(beta) = 3 for ALL beta in (1/2, 1).
+      - Repulsive branch 2 (a > 0, |b| < a): |b_12| = (a-|b|)/2, L_perp = 2a/(a-|b|) > 2
+        => lambda_- < -1 < 2 < lambda_+ => k(beta) = 3 for ALL beta in (1/2, 1).
     """
-    a_abs, b_abs, lam = sp.symbols("a_abs b_abs lam", positive=True)
-    # Branch 1 (a < 0, |b| > |a|): b_12 = ((|b|-|a|)/2) e1
+    a_abs, b_abs, rho, beta = sp.symbols("a_abs b_abs rho beta", positive=True)
     r_att = (b_abs - a_abs) / 2
     require(sp.simplify(2 * r_att - (-a_abs + b_abs)) == 0, "a<0 equilibrium mismatch")
     L_perp_att = sp.simplify((-a_abs) / r_att)
     disc_att = sp.simplify(1 + 4 * L_perp_att)
-    # disc_att = (b_abs - 9 a_abs) / (b_abs - a_abs)
     require(sp.simplify(disc_att - (b_abs - 9 * a_abs) / (b_abs - a_abs)) == 0, "disc_att mismatch")
     b_crit = sp.solve(disc_att, b_abs)[0]
     require(sp.simplify(b_crit - 9 * a_abs) == 0, "Critical ratio |b|/|a| != 9")
 
-    # Verify spectral matrix M_* = [[0, I], [L, I]] at |b| = 9|a| gives defective Jordan block lambda = 1/2
+    # Closed-form beta-dependent jump threshold: lambda_+(rho) = beta <=> rho = 1 + 2/(beta(1-beta))
+    disc_rho = sp.simplify(disc_att.subs({b_abs: rho * a_abs}))
+    rho_jump_expr = sp.simplify(sp.solve(sp.Eq(disc_rho, (2 * beta - 1) ** 2), rho)[0])
+    require(sp.simplify(rho_jump_expr - (1 + 2 / (beta * (1 - beta)))) == 0, "rho_jump formula mismatch")
+
+    # Defective Jordan block at |b| = 9|a| (L_perp = -1/4)
     M_crit = sp.Matrix([[0, 1], [-sp.Rational(1, 4), 1]])
     _, jform = M_crit.jordan_form()
     require(jform == sp.Matrix([[sp.Rational(1, 2), 1], [0, sp.Rational(1, 2)]]), "Jordan form mismatch at |b|=9|a|")
 
-    # Count eigenvalues of A = beta I - M_* with Re(eig) > 0 for beta in (1/2, 1) (e.g. beta = 3/4):
-    # Longitudinal: L_par = 0 => lambda in {0, 1} => beta - lambda in {beta > 0, beta - 1 < 0} => 1 mode in Pi_+.
-    # Each of the 2 transverse directions:
-    #   - |b| > 9|a|: L_perp in (-1/4, 0) => two real roots in (0, 1/2) and (1/2, 1) => 1 mode each in Pi_+ => k = 1 + 2 = 3.
-    #   - |a| < |b| < 9|a|: L_perp < -1/4 => complex roots 1/2 +- i omega => BOTH have Re(beta - lambda) = beta - 1/2 > 0 => k = 1 + 4 = 5!
-    # Check at |b|/|a| = 5 (L_perp = -1/2) and |b|/|a| = 17 (L_perp = -1/8):
-    beta_val = sp.Rational(3, 4)
-    def count_pos_re(L_perp_val):
+    def count_k(L_perp_val, beta_val):
         M_t = sp.Matrix([[0, 1], [L_perp_val, 1]])
         A_t = beta_val * sp.eye(2) - M_t
-        return sum(1 for ev in A_t.eigenvals() for _ in range(A_t.eigenvals()[ev]) if sp.re(ev) > 0)
+        evs = A_t.eigenvals()
+        kt = sum(mult for ev, mult in evs.items() if sp.re(ev) > 0)
+        return 1 + 2 * kt
 
-    k_sub9 = 1 + 2 * count_pos_re(sp.Rational(-1, 2))   # |b|/|a| = 5
-    k_sup9 = 1 + 2 * count_pos_re(sp.Rational(-1, 8))   # |b|/|a| = 17
-    k_rep = 1 + 2 * count_pos_re(sp.Rational(1, 2))     # a > 0, |b|/|a| = 3 => L_perp = 2/4 = 1/2
-    require(k_sub9 == 5, f"Expected k=5 for |b|=5|a|, got {k_sub9}")
-    require(k_sup9 == 3, f"Expected k=3 for |b|=17|a|, got {k_sup9}")
-    require(k_rep == 3, f"Expected k=3 for repulsive |b|=3|a|, got {k_rep}")
+    # Verify full (rho, beta) grid including reviewer's counterexample (rho=17, beta=9/10 -> k=5)
+    # and the beta=3/4 threshold (rho=10, beta=3/4 -> k=5 vs rho=17, beta=3/4 -> k=3).
+    beta_grid = [sp.Rational(3, 5), sp.Rational(3, 4), sp.Rational(9, 10)]
+    rho_grid = [5, 9, 10, 17, 25]
+    grid_results = []
+    for r_val in rho_grid:
+        lp_val = sp.Rational(-2, r_val - 1)
+        lam_plus_expr = sp.simplify((1 + sp.sqrt(1 + 4 * lp_val)) / 2)
+        lam_plus_re = sp.re(lam_plus_expr)
+        row = {
+            "rho": r_val,
+            "L_perp": str(lp_val),
+            "lambda_plus_re": mp.nstr(mp.mpf(str(sp.N(lam_plus_re, 30))), 12),
+            "k_by_beta": {},
+        }
+        for b_val in beta_grid:
+            k_val = count_k(lp_val, b_val)
+            expected = 5 if (r_val <= 9 or b_val > lam_plus_re) else 3
+            require(k_val == expected, f"k mismatch at rho={r_val}, beta={b_val}: {k_val} vs {expected}")
+            row["k_by_beta"][str(float(b_val))] = k_val
+        grid_results.append(row)
 
-    # Verify repulsive branch 1 (a > 0, |b| > a): r = (|b| + a)/2, L_perp = +2a/(|b|+a) in (0, 1)
+    # Also verify rho=25, beta=0.95 -> k=5 (illustrating max_beta k = 5 for arbitrary finite rho > 9)
+    k_rho25_b095 = count_k(sp.Rational(-2, 24), sp.Rational(19, 20))
+    require(k_rho25_b095 == 5, f"Expected k=5 at rho=25, beta=0.95, got {k_rho25_b095}")
+
+    # Verify rho_jump samples
+    rho_jump_samples = {}
+    for b_val in beta_grid:
+        rj = sp.simplify(rho_jump_expr.subs(beta, b_val))
+        rho_jump_samples[str(float(b_val))] = f"{rj} ({float(rj):.6f})"
+    require(sp.simplify(rho_jump_expr.subs(beta, sp.Rational(3, 4)) - sp.Rational(35, 3)) == 0, "rho_jump(3/4) != 35/3")
+    require(sp.simplify(rho_jump_expr.subs(beta, sp.Rational(9, 10)) - sp.Rational(209, 9)) == 0, "rho_jump(9/10) != 209/9")
+
+    # Verify repulsive branches give k = 3 for ALL beta in (1/2, 1) (lambda_- < 0 < 1 < lambda_+)
     r_rep = (b_abs + a_abs) / 2
     require(sp.simplify(2 * r_rep - (a_abs + b_abs)) == 0, "a>0 branch 1 mismatch")
     L_perp_rep = sp.simplify(a_abs / r_rep)
     require(sp.simplify(L_perp_rep - 2 * a_abs / (b_abs + a_abs)) == 0, "L_perp_rep mismatch")
 
-    # Verify repulsive branch 2 (a > 0, |b| < a): r = (a - |b|)/2 > 0, L_perp = +2a/(a-|b|) > 2 -> STILL k=3!
-    # Check as |b| -> a^-: L_perp -> +inf, lambda_+ ~ sqrt(2a/(a-|b|)) -> +inf!
     r_rep2 = (a_abs - b_abs) / 2
     require(sp.simplify(-2 * r_rep2 - (-a_abs + b_abs)) == 0, "a>0 branch 2 mismatch")
     L_perp_rep2 = sp.simplify(a_abs / r_rep2)
     require(sp.simplify(L_perp_rep2 - 2 * a_abs / (a_abs - b_abs)) == 0, "L_perp_rep2 mismatch")
-    k_rep2 = 1 + 2 * count_pos_re(sp.Rational(20, 1))  # |b|/|a| = 0.9
-    require(k_rep2 == 3, f"Expected k=3 for repulsive branch 2, got {k_rep2}")
 
-    # Arb 80-dps check of oscillation frequency at |b|/|a| = 5 and Lyapunov exponent at |b|/|a| = 0.9 (repulsive branch 2)
-    omega_b5 = (flint.arb(2) - flint.arb(1)) .sqrt() / 2  # sqrt(4*(1/2)-1)/2 = 1/2
+    for b_val in [sp.Rational(51, 100), sp.Rational(3, 4), sp.Rational(99, 100)]:
+        require(count_k(sp.Rational(1, 2), b_val) == 3, f"Rep branch 1 k != 3 at beta={b_val}")
+        require(count_k(sp.Rational(20, 1), b_val) == 3, f"Rep branch 2 k != 3 at beta={b_val}")
+    # Symbolic proof for all L_perp > 0: lambda_+ = (1 + sqrt(1 + 4 L_perp))/2 > 1 and lambda_- < 0
+    Lp_pos = sp.symbols("Lp_pos", positive=True)
+    require(sp.simplify((1 + sp.sqrt(1 + 4 * Lp_pos)) / 2 - 1) == (sp.sqrt(1 + 4 * Lp_pos) - 1) / 2, "rep lam_+ check")
+    require(sp.solve(sp.Eq((1 + sp.sqrt(1 + 4 * Lp_pos)) / 2, 1), Lp_pos) == [], "No positive L_perp gives lam_+=1")
+
+    # Arb 80-dps checks
+    omega_b5 = (flint.arb(2) - flint.arb(1)).sqrt() / 2
     require(arb_rad_le(omega_b5 - flint.arb("0.5"), "1e-79"), "omega at |b|=5|a| != 1/2")
+    lam_plus_17 = (flint.arb(1) + (flint.arb("0.5")).sqrt()) / 2
     lam_plus_r09 = (flint.arb(1) + (flint.arb(1) + 4 * flint.arb(20)).sqrt()) / 2
 
-    # Note: Verify the sign of L_perp for a>0, |b| > |a| too!
-    # 2 b_12 = a b_hat_12 + b. For a > 0, b_12 = r b_hat (r > 0) gives 2r = a + |b| > 0 => L_perp = 2a/(|b|+a) in (0, 1).
-    # For a > 0, b_12 = -r b_hat (r > 0) gives -2r = -a + |b| => r = (a - |b|)/2 (valid ONLY when |b| < a)!
-    # Notice THIS matches the |b| = a grazing branch (x_1 < 0) continuously as |b| -> a^-!
     return {
         "attractive_r_eq": "(|b| - |a|) / 2",
         "attractive_L_perp": "-2*|a| / (|b| - |a|)",
         "attractive_discriminant": "(|b| - 9*|a|) / (|b| - |a|)",
         "critical_ratio_b_over_a": 9,
+        "critical_ratio_meaning": "real-to-complex Jordan-block bifurcation and jump of min_{beta in (1/2,1)} k(beta) from 3 to 5; NOT a bound preventing k=5 for |b|>9|a|",
         "jordan_block_at_9": "[[1/2, 1], [0, 1/2]]",
-        "k_attractive_1_to_9": k_sub9,
-        "k_attractive_gt_9": k_sup9,
-        "k_repulsive_b_gt_a": k_rep,
-        "k_repulsive_b_lt_a_branch2": k_rep2,
+        "rho_jump_formula": "1 + 2 / (beta * (1 - beta))",
+        "rho_jump_samples": rho_jump_samples,
+        "k_attractive_1_to_9_all_beta": 5,
+        "k_attractive_gt_9_depends_on_beta": True,
+        "min_beta_k_attractive_gt_9": 3,
+        "max_beta_k_attractive_gt_9": 5,
+        "k_attractive_17_beta_0p75": 3,
+        "k_attractive_17_beta_0p90": 5,
+        "k_attractive_10_beta_0p75": 5,
+        "k_attractive_25_beta_0p95": k_rho25_b095,
+        "lambda_plus_at_b_eq_17a": arb_to_str(lam_plus_17, 20),
+        "attractive_grid_k_of_rho_beta": grid_results,
+        "k_repulsive_b_gt_a_all_beta": 3,
+        "k_repulsive_b_lt_a_branch2_all_beta": 3,
         "repulsive_branch1_r_eq": "(|b| + a) / 2",
         "repulsive_branch1_L_perp": "2*a / (|b| + a)",
         "repulsive_branch2_r_eq": "(a - |b|) / 2",
         "repulsive_branch2_L_perp": "2*a / (a - |b|)",
         "omega_at_b_eq_5a": arb_to_str(omega_b5, 20),
         "lambda_plus_rep_b_eq_0p9a": arb_to_str(lam_plus_r09, 25),
-        "hausdorff_codim_att_1_to_9": ">= 4 (k-1 = 4)",
-        "hausdorff_codim_att_gt_9": ">= 2 (k-1 = 2)",
+        "hausdorff_codim_note": "In #14242, k=5 (Hausdorff codim >= 4 in the 5D vacuum slice) is achievable for ALL attractive |b| > |a| by taking beta in (lambda_+, 1) when |b| > 9|a| (with window width 1 - lambda_+ ~ 2|a|/|b| -> 0 as |b|/|a| -> inf). Only min_beta k(beta) jumps from 3 to 5 at |b| = 9|a|.",
     }
 
 

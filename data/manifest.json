@@ -17,9 +17,9 @@
       "sha256": "6fc42316fa78f930c855bde0452cd6ae5e71032af662b48d381a3bf42757e21c"
     },
     {
-      "bytes": 7335,
+      "bytes": 7978,
       "path": "README.md",
-      "sha256": "df931d9921800e4532ec3d6c2ae2d2f80cf1c028bb1ff71d2a8ef4217e393785"
+      "sha256": "d522c5ae3cf5ffde910ae4ab8f37b51a0d90c6d0f232e8cd2f8c156391d33dfd"
     },
     {
       "bytes": 30191,
@@ -42,9 +42,9 @@
       "sha256": "fcf1c899cac1e72fc05945c9c08d6c789051bdea853d4081687bff616f3a90db"
     },
     {
-      "bytes": 4066,
+      "bytes": 8929,
       "path": "data/results_t2.json",
-      "sha256": "8790594ce2f9ad1d45d9b371504899d6273d143763e85fb6dbd2f157030a217c"
+      "sha256": "cb323b4177198c6fcf48294fce0d544b16e4d3d3f6ed129fec20c5b53346fe4c"
     },
     {
       "bytes": 1157,
@@ -62,14 +62,14 @@
       "sha256": "804f40ef03bfff1903b6c62f9048f18f0ead17c601bf9de145dc9a942611e8c1"
     },
     {
-      "bytes": 5243,
+      "bytes": 5993,
       "path": "data/tamper_report.json",
-      "sha256": "ecc6a140d4956b1c6289740d0a3f5b6a3f9dfac91331f4598403bc51836868f7"
+      "sha256": "bab6227cf548ada437fb44baab46f23537d6c2c2e4237a12a617aa969081fd69"
     },
     {
-      "bytes": 26585,
+      "bytes": 31035,
       "path": "proof.md",
-      "sha256": "9a4bd0122059bb8afa535997bd3db3d0455af26ac8997c5a14cedbcd51ccd761"
+      "sha256": "80acd5dd7d3fdc60c87149747591e7bb6a5818e3494524abef58803b0fa524f6"
     },
     {
       "bytes": 1755,
@@ -87,9 +87,9 @@
       "sha256": "56de147a32210aa3e22979c916b78223fb725024a2f4104689dd8097bcd5c292"
     },
     {
-      "bytes": 16696,
+      "bytes": 21438,
       "path": "scripts/prove_theorem_2.py",
-      "sha256": "783f966e6413270a99bc34fe852c9bf2fb2763fd39881bc8a36b5f2faef4b0ec"
+      "sha256": "51c8a4d343d68c87f257f511c0852ede3be7e2b590c2c5af5949b2adde28568b"
     },
     {
       "bytes": 10645,
@@ -112,19 +112,19 @@
       "sha256": "d81c0aeeb3b9f287902a36d50aa3a844a0f11c4fc0f444f43703d53fda1621ff"
     },
     {
-      "bytes": 13031,
+      "bytes": 15305,
       "path": "scripts/tamper_tests.py",
-      "sha256": "9b479ff666fc9d44c9b4feec28ca5af18b58ea34cbefc3914d5faff94c65337d"
+      "sha256": "f22debfe9cefda566b477308af6de84d0cb6e39c075be965ed1dfb475cdbe3d8"
     },
     {
-      "bytes": 2618,
+      "bytes": 3354,
       "path": "trace/events.jsonl",
-      "sha256": "400d3c5c9a38ffbc03076a023634ea8d4eba635ada9260443e535faca28b6500"
+      "sha256": "7806c179ba49955b2ae6b6216fb5a2a80c6f3c497e8b2c0e325c064f9611d041"
     },
     {
-      "bytes": 4109,
+      "bytes": 5315,
       "path": "trace/log.md",
-      "sha256": "3c89de9cae89f4ba465ba59f9fe745e069697e222245954f8b992bdee3af1f35"
+      "sha256": "23a2510a61b2bf464d70e25003161f222dd79044357e4555ff340a6bf648d0e4"
     }
   ],
   "problem": "PC-1619"
