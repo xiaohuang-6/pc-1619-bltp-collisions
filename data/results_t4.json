@@ -1,0 +1,67 @@
+{
+  "dps": 80,
+  "erratum_and_small_kappa_self_force": {
+    "erratum_1907_eq87_F0_2_at_0p5": "-1.166815365e-61",
+    "erratum_1907_eq87_corrected_diff_deriv": "0",
+    "erratum_1907_eq87_term1_at_0p5": "0.1972245773362193827904905",
+    "erratum_1907_eq87_term2_at_0p5": "0.1972245773362193827904905",
+    "erratum_1907_eq88_orig_coeff_beta1": "-1/6",
+    "erratum_1907_orig_diff_series": "-3*beta**2/10 + beta/3 - 1/6",
+    "erratum_2303_eq514_misprinted_plus_at_0p5": "0.3944491546724387655809809",
+    "grazing_history_dL_dt_diff": "1.3333825e-10",
+    "grazing_history_dL_dt_exact": "0.0005769087702026557708186",
+    "grazing_history_dL_dt_fd": "0.0005769089035409055122425",
+    "grazing_history_self_force_at_0": "-0.003409131148998447894407",
+    "small_kappa_expansion_verified": {
+      "const_accel_t2_over_2": {
+        "F0_2": "0",
+        "F0_3": "-t**2/6",
+        "F0_4": "t**3/24",
+        "F0_5_nonrel": "0",
+        "F0_6_nonrel": "-t**5/1440"
+      },
+      "cubic_t3_over_6": {
+        "F0_2": "0",
+        "F0_3": "-t**3/18",
+        "F0_4": "t**4/96",
+        "F0_5_nonrel": "0",
+        "F0_6_nonrel": "-t**6/8640"
+      }
+    }
+  },
+  "theorem": "T4",
+  "yukawa_and_weber_schafheitlin": {
+    "bessel_potential_derivative_exact": true,
+    "electrostatic_self_energy": "e**2*kappa/2",
+    "static_cone_plus_L_equals_yukawa": [
+      {
+        "E_cone_plus_L_norm": "0.4380774076605442399019",
+        "E_yukawa_norm": "0.4380774076605442399019",
+        "abs_diff": "1.0905215e-25",
+        "kappa_r": "0.2"
+      },
+      {
+        "E_cone_plus_L_norm": "0.3608160417241994583772",
+        "E_yukawa_norm": "0.3608160417241994583772",
+        "abs_diff": "2.7151401e-25",
+        "kappa_r": "0.5"
+      },
+      {
+        "E_cone_plus_L_norm": "0.264241117657115356809",
+        "E_yukawa_norm": "0.264241117657115356809",
+        "abs_diff": "5.3523049e-25",
+        "kappa_r": "1.0"
+      }
+    ],
+    "weber_schafheitlin_J2_u_m2_formula": "0.333333333333333333333333333333",
+    "weber_schafheitlin_J2_u_m2_quadosc": "0.33333333333333333333333279",
+    "weber_schafheitlin_err": "5.4568848e-25",
+    "yukawa_E_coeffs": {
+      "r0": "e*kappa**2/2",
+      "r1": "-e*kappa**3/3",
+      "r2": "e*kappa**4/8",
+      "r3": "-e*kappa**5/30",
+      "r4": "e*kappa**6/144"
+    }
+  }
+}

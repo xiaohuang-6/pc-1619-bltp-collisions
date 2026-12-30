@@ -1,0 +1,203 @@
+{
+  "passed": true,
+  "rejected": 39,
+  "suite": "PC-1619 tamper tests",
+  "tests": [
+    {
+      "description": "Refuse python -O on prove_theorem_1.py with exit 2",
+      "id": "TT-01",
+      "rejected": true
+    },
+    {
+      "description": "Refuse PYTHONOPTIMIZE=1 on prove_theorem_2.py with exit 2",
+      "id": "TT-02",
+      "rejected": true
+    },
+    {
+      "description": "Refuse PYTHONOPTIMIZE=2 on audit_literature.py with exit 2",
+      "id": "TT-03",
+      "rejected": true
+    },
+    {
+      "description": "Reject factor-of-2 error in E_crit = kappa^2 e",
+      "id": "TT-04",
+      "rejected": true
+    },
+    {
+      "description": "Reject flipped sign in E_crit",
+      "id": "TT-05",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong 1D grazing coefficient g1*h^3/3",
+      "id": "TT-06",
+      "rejected": true
+    },
+    {
+      "description": "Reject broken E_perp cancellation (-1/24 + 1/6 - 1/6)",
+      "id": "TT-07",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong sign on beta1^2/(24|a|) in attractive s4",
+      "id": "TT-08",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong sign on repulsive y4",
+      "id": "TT-09",
+      "rejected": true
+    },
+    {
+      "description": "Reject 1% perturbed bounce-hit root",
+      "id": "TT-10",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong running-max integral gap p/(p+2)",
+      "id": "TT-11",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong pure y5 coefficient (-1/3 vs 1/24*(beta1^3 - 8*beta1*g1^2)/|a|^2)",
+      "id": "TT-12",
+      "rejected": true
+    },
+    {
+      "description": "Reject missing factor 2 in Bessel I_1 argument",
+      "id": "TT-13",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong h^1 prefactor in Bessel J_1 mode",
+      "id": "TT-14",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong Wronskian W(K1,I1) = -1",
+      "id": "TT-15",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong Wronskian W(J1,Y1) = -2/pi",
+      "id": "TT-16",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong attractive scaling exponent 6/5 vs 12/11",
+      "id": "TT-17",
+      "rejected": true
+    },
+    {
+      "description": "Reject factor-of-2 error in repulsive log coefficient 1152 vs 2304",
+      "id": "TT-18",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong critical ratio |b|/|a| = 5 vs 9",
+      "id": "TT-19",
+      "rejected": true
+    },
+    {
+      "description": "Reject k=3 claim in oscillatory window 1 < |b|/|a| < 9",
+      "id": "TT-20",
+      "rejected": true
+    },
+    {
+      "description": "Reject non-critical L_perp=-1/2 as Jordan block at 1/2",
+      "id": "TT-21",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong Lorentz power (1-beta^2)^1 in G*M",
+      "id": "TT-22",
+      "rejected": true
+    },
+    {
+      "description": "Reject flipped sign in monotone operator identity",
+      "id": "TT-23",
+      "rejected": true
+    },
+    {
+      "description": "Reject false Lorentz invariance of transverse E_crit",
+      "id": "TT-24",
+      "rejected": true
+    },
+    {
+      "description": "Reject flipped sign in J2(kD)/D^2 O(k^4 D^2) term",
+      "id": "TT-25",
+      "rejected": true
+    },
+    {
+      "description": "Reject unsharpened O(|w|+|z|/h) label for N=2 bound",
+      "id": "TT-26",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong sign in Yukawa r^1 term +e*kappa^3/3",
+      "id": "TT-27",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong Weber-Schafheitlin value 1/2 vs 1/3",
+      "id": "TT-28",
+      "rejected": true
+    },
+    {
+      "description": "Reject pre-erratum F0^(2)(0.5) = -1/12",
+      "id": "TT-29",
+      "rejected": true
+    },
+    {
+      "description": "Reject flipped sign in F0^(4) = -1/4 kappa^4 e^2 int q",
+      "id": "TT-30",
+      "rejected": true
+    },
+    {
+      "description": "Reject missing 1/2 factor in self-energy e^2*kappa",
+      "id": "TT-31",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong exact cone-only collision time 2.0 vs 1.5",
+      "id": "TT-32",
+      "rejected": true
+    },
+    {
+      "description": "Reject false collision claim at supercritical E=1.2 E_crit",
+      "id": "TT-33",
+      "rejected": true
+    },
+    {
+      "description": "Reject wrong attractive scaling slope 2.0 vs 12/11",
+      "id": "TT-34",
+      "rejected": true
+    },
+    {
+      "description": "Reject degraded C++17 T4 F0^(2) residual 1e-3",
+      "id": "TT-35",
+      "rejected": true
+    },
+    {
+      "description": "Detect suppressed AUD-01 flag via dynamic recomputation",
+      "id": "TT-36",
+      "rejected": true
+    },
+    {
+      "description": "Audit script contains zero hardcoded flagged/verified/confirmed booleans",
+      "id": "TT-37",
+      "rejected": true
+    },
+    {
+      "description": "Detect single-byte file tamper via SHA-256",
+      "id": "TT-38",
+      "rejected": true
+    },
+    {
+      "description": "Detect misprinted '+' sign in arXiv:2303.01720v2 Eq. (5.14)",
+      "id": "TT-39",
+      "rejected": true
+    }
+  ],
+  "total": 39
+}

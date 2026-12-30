@@ -1,0 +1,175 @@
+{
+  "audit_version": "1.0",
+  "checked_by_calculation": [
+    {
+      "abs_diff": 0.08333333333333333,
+      "claim": "Pre-erratum Eq. (89) nonzero O(kappa^2) friction -(1/6) e^2 kappa^2 v/c vs corrected F_0^(2) = 0",
+      "computed_value": -1.166815364598964e-61,
+      "flagged": true,
+      "id": "AUD-01",
+      "note": "Exact cancellation t1 - t2 = 0 verified in SymPy, 60-dps mpmath, and C++17; v4 erratum strikes out Eqs. (88)-(89).",
+      "printed_value": -0.08333333333333333,
+      "source": "arXiv:1907.11239v4 (p. 16, corrected Eq. 87 vs struck-out Eq. 89)",
+      "tolerance": 1e-06
+    },
+    {
+      "abs_diff": 0.39444915467243874,
+      "claim": "Printed '+' sign in Eq. (5.14) yields F_0^(2)(beta=0.5) = 0 as stated in Eq. (5.15)",
+      "computed_value": 0.39444915467243874,
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Real printed sign typo spotted on zoomed PDF crop: '+' should be '-' to match corrected 1907.11239v4 Eq. (87).",
+      "printed_value": 0.0,
+      "source": "arXiv:2303.01720v2 (p. 10, Eq. 5.14 vs Eq. 5.15)",
+      "tolerance": 1e-06
+    },
+    {
+      "abs_diff": 1,
+      "claim": "Order of kappa in Eq. (88) vs erratum prose label",
+      "computed_value": 2,
+      "flagged": true,
+      "id": "AUD-02",
+      "note": "Minor erratum labelling artifact spotted visually: struck-out Eq. (88) is O(kappa^2), not O(kappa^3).",
+      "printed_value": 3,
+      "source": "arXiv:1907.11239v4 (p. 16, col. 1, bottom paragraph)",
+      "tolerance": 0
+    },
+    {
+      "abs_diff": 1,
+      "claim": "Catalogue source citation includes PRD 101, 109901(E) (2020) erratum",
+      "computed_value": 1,
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "PC-1619 card cites Phys. Rev. D 100, 065012 (2019) without noting Erratum 101, 109901(E) (2020).",
+      "printed_value": 0,
+      "source": "PC-1619 card vs arXiv:1907.11239v4 / PRD 101, 109901(E) (2020)",
+      "tolerance": 0
+    },
+    {
+      "claim": "Magnitude of F_0^(3)(t) / (kappa^3 e^2 q(t)) = 1/3",
+      "computed_value": 0.3333333333333333,
+      "flagged": false,
+      "id": "AUD-04",
+      "note": "Exact Weber-Schafheitlin integral int_0^inf u^{-2} J_2(u) du = 1/3 matches Eq. (4.2).",
+      "printed_value": 0.3333333333333333,
+      "rel_diff": 0.0,
+      "source": "arXiv:2506.08799v3 (p. 9, Eq. 4.2)",
+      "tolerance": 1e-12
+    },
+    {
+      "claim": "Coefficient of F_0^(4)(t) / (kappa^4 e^2 int_0^t q dt') = +1/4",
+      "computed_value": 0.25,
+      "flagged": false,
+      "id": "AUD-05",
+      "note": "Exact cancellation of +-(1/8) kappa^4 t q(t) reproduces +1/4.",
+      "printed_value": 0.25,
+      "rel_diff": 0.0,
+      "source": "arXiv:2506.08799v3 (p. 9, Eq. 4.3)",
+      "tolerance": 1e-12
+    },
+    {
+      "claim": "Period kappa*c*T of O(kappa^3) motion at E_hom=10 e kappa^2, kappa*e^2/(m_b c^2)=0.01 equals 160",
+      "computed_value": 159.8576922868758,
+      "flagged": false,
+      "id": "AUD-06",
+      "nonrel_reference": 108.82796185405307,
+      "note": "Exact relativistic elliptic period matches printed ~160 (vs nonrelativistic 108.828).",
+      "printed_value": 160.0,
+      "rel_diff": 0.0008894232070263186,
+      "source": "arXiv:2506.08799v3 (p. 10, Fig. 1 caption)",
+      "tolerance": 0.02
+    },
+    {
+      "claim": "Leading coefficient of J_2(kappa D)/D^2 / kappa^2 at D=0 equals 1/8",
+      "computed_value": 0.125,
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Exact match to printed (kappa^2 / 8) S^{-1} R_c R^{[a} u^{b]} term.",
+      "printed_value": 0.125,
+      "rel_diff": 0.0,
+      "source": "arXiv:1902.06386v2 (p. 8, Prop. 4, Eq. 15)",
+      "tolerance": 1e-12
+    },
+    {
+      "claim": "Light-cone coefficient K / kappa^2 in BLTP electric field equals 1/2",
+      "computed_value": 0.5,
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Matches exact Yukawa r->0 limit (1/2) e kappa^2.",
+      "printed_value": 0.5,
+      "rel_diff": 0.0,
+      "source": "arXiv:1907.11239v4 (p. 10, Eqs. 53-54)",
+      "tolerance": 1e-12
+    },
+    {
+      "abs_diff": 1,
+      "claim": "Line 194 bound includes the C H ||Z||_inf contribution from same-Q distinct-velocity cone pairs (line 164)",
+      "computed_value": 1,
+      "flagged": true,
+      "id": "AUD-09",
+      "note": "Minor omission in display (194); term C H ||Z||_inf is O(H) and harmlessly absorbable alongside eps ||Z||_inf.",
+      "printed_value": 0,
+      "source": "OpenRSI PC-1619 issue #14242 (hmyuuu, proof.md \u00a74, lines 164 & 194)",
+      "tolerance": 0
+    },
+    {
+      "abs_diff": 1,
+      "claim": "Error bound O(|w| + |z|/h) is sharp for N=2 comoving pair",
+      "computed_value": 0,
+      "flagged": true,
+      "id": "AUD-10",
+      "note": "For N=2 there are no outside cone sources, so |z|/h sharpens to |z| (used in Theorem 3A).",
+      "printed_value": -1,
+      "source": "OpenRSI PC-1619 issue #14242 (hmyuuu, proof.md \u00a76.3, line 315)",
+      "tolerance": 0
+    }
+  ],
+  "checked_by_calculation_count": 11,
+  "dps": 80,
+  "flagged_count": 6,
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "scope": "Poses whether finite-time inter-particle collisions occur generically in N-body BLTP electrodynamics.",
+      "source": "arXiv:1907.11239v4 (p. 13, Remark V.4)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-02",
+      "scope": "Distributional momentum-balance definition of electromagnetic force via Voronoi cells.",
+      "source": "arXiv:1907.11239v4 (pp. 14-15, \u00a7VI, Eqs. 70-84)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-03",
+      "scope": "Confirms full Kiessling-Tahvildar-Zadeh N-body BLTP IVP paper remains 'to be submitted (2026)' as of Feb 2026.",
+      "source": "arXiv:2506.08799v3 (p. 29, ref. [KTZ2025])",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-04",
+      "scope": "2025-2026 literature check: wave propagation/dispersion in BLTP vacuum and cold plasma; does not treat N-body collisions.",
+      "source": "arXiv:2505.05033v3 (Shala & Perlick, Ann. Phys. 484, 170286, 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-05",
+      "scope": "2025 literature check: reduced-order null-plane Hamiltonian formulation of Bopp-Podolsky model; does not treat collisions.",
+      "source": "arXiv:2501.00133 (Bertin & Thibes, Dec 2024/2025)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-06",
+      "scope": "KL/Lojasiewicz convergence framework cited in #14242 \u00a76.1.",
+      "source": "arXiv:1411.8005 (Begout, Bolte & Jendoubi, damped second-order gradient systems)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-07",
+      "scope": "Prior Physics Commons tracker audit (2026-12-29): #14242 claims thinness for b_ij!=0 and common e/m; #10707/#10708 treat 1-particle constant-field BLTP; #11139/#14204 treat Vlasov-BLTP limits; #7339 treats Einstein-BLTP excision.",
+      "source": "OpenRSI PC-1619 #14242 (hmyuuu, OPEN, needs-info) & accepted BLTP issues #10707, #10708, #11139, #7339, open #14204",
+      "status": "manual_reading_only"
+    }
+  ],
+  "manual_reading_only_count": 7
+}

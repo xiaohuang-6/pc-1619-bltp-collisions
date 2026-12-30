@@ -1,0 +1,71 @@
+{
+  "dps": 80,
+  "grazing_normal_form": {
+    "attractive_s_coeffs": {
+      "s3": "g1/6",
+      "s4": "(2*a_abs*g2 + beta1**2)/(24*a_abs)",
+      "s5": "(a_abs**2*g3 + a_abs*beta1*beta2 - 2*beta1**2*g1)/(20*a_abs**2)",
+      "s6": "(12*a_abs**2*beta2**2 - 40*a_abs*beta1**2*g2 - 128*a_abs*beta1*beta2*g1 - 17*beta1**4 + 208*beta1**2*g1**2)/(720*a_abs**3)",
+      "s7": "(-18*a_abs**2*beta1**2*g3 - 50*a_abs**2*beta1*beta2*g2 - 40*a_abs**2*beta2**2*g1 - 37*a_abs*beta1**3*beta2 + 200*a_abs*beta1**2*g1*g2 + 360*a_abs*beta1*beta2*g1**2 + 94*beta1**4*g1 - 560*beta1**2*g1**3)/(504*a_abs**4)"
+    },
+    "attractive_y5_pure": "(beta1**3 - 8*beta1*g1**2)/(24*a_abs**2)",
+    "attractive_y6_pure": "(-43*beta1**3*g1 + 200*beta1*g1**3)/(180*a_abs**3)",
+    "attractive_y_coeffs": {
+      "y4": "beta1*g1/(6*a_abs)",
+      "y5": "(2*a_abs*beta1*g2 + 4*a_abs*beta2*g1 + beta1**3 - 8*beta1*g1**2)/(24*a_abs**2)",
+      "y6": "(18*a_abs**2*beta1*g3 + 30*a_abs**2*beta2*g2 + 33*a_abs*beta1**2*beta2 - 160*a_abs*beta1*g1*g2 - 200*a_abs*beta2*g1**2 - 86*beta1**3*g1 + 400*beta1*g1**3)/(360*a_abs**3)",
+      "y7": "(36*a_abs**3*beta2*g3 + 48*a_abs**2*beta1*beta2**2 - 252*a_abs**2*beta1*g1*g3 - 100*a_abs**2*beta1*g2**2 - 500*a_abs**2*beta2*g1*g2 - 110*a_abs*beta1**3*g2 - 522*a_abs*beta1**2*beta2*g1 + 2000*a_abs*beta1*g1**2*g2 + 2000*a_abs*beta2*g1**3 - 27*beta1**5 + 1052*beta1**3*g1**2 - 4000*beta1*g1**4)/(720*a_abs**4)"
+    },
+    "benchmark_params": {
+      "a_abs": "1",
+      "beta1": "1/2",
+      "g1": "1",
+      "h": "0.05"
+    },
+    "benchmark_res_s_att": "-3.04537150489e-7",
+    "benchmark_res_y_att": "-3.37670671079e-5",
+    "benchmark_s_att": "2.089152250744047619047619e-5",
+    "benchmark_s_rep": "2.075910334511408730158730e-5",
+    "benchmark_y_att": "4.765632120768229166666667e-7",
+    "benchmark_y_rep": "-5.815314059787326388888889e-7",
+    "repulsive_s4": "(2*a_abs*g2 - beta1**2)/(24*a_abs)",
+    "repulsive_s5": "(a_abs**2*g3 - a_abs*beta1*beta2 - 2*beta1**2*g1)/(20*a_abs**2)",
+    "repulsive_y4": "-beta1*g1/(6*a_abs)",
+    "repulsive_y5_pure": "(beta1**3 - 8*beta1*g1**2)/(24*a_abs**2)",
+    "repulsive_y6_pure": "(43*beta1**3*g1 - 200*beta1*g1**3)/(180*a_abs**3)",
+    "symbolic_residuals_zero": true
+  },
+  "sign_obstruction_identities": {
+    "attractive_dE_dt": "-|g1| * x1",
+    "grazing_E_perp_leading_coeff": "-1.3177747429038154030e-82",
+    "grazing_E_perp_order": "O(h^5)",
+    "grazing_E_tot_leading": "-g1^2 * h^4 / 24",
+    "grazing_x_perp_energy_bound": "O(h^4)",
+    "repulsive_v_lower_bound": "-(phi1 / 4) * h^2",
+    "repulsive_x_lower_bound": "(phi1 / 12) * h^3",
+    "running_max_gap_power_law": "(p / (p + 1)) * h^(p+1)"
+  },
+  "symmetric_1d_reduction": {
+    "E_crit_formula": "kappa^2 * e / 2",
+    "E_crit_mass_independent": true,
+    "a_1d_symmetric": "-kappa^2 * e^2 / m",
+    "b_1d_symmetric": "2 * e * E_z / m",
+    "bounce_hit_benchmark_params": {
+      "H": "1",
+      "eps": "1e-6",
+      "g1": "1"
+    },
+    "bounce_hit_residual_le": "1e-75",
+    "bounce_hit_s_exact": "0.01456217331758488129594344",
+    "bounce_hit_s_leading": "0.01442249570307408382321638",
+    "bounce_hit_s_ratio": "1.00968470487954632",
+    "bounce_hit_v_exact": "-0.0001050138836923729491647750",
+    "bounce_hit_v_leading": "-0.0001040041911525952057265028",
+    "bounce_hit_v_ratio": "1.00970819087758031",
+    "grazing_x_leading": "g1 * h^3 / 6",
+    "grazing_z_leading": "g1 * h^3 / 12",
+    "zero_field_T0_formula": "sqrt(2 * x0 * m) / (kappa * e)",
+    "zero_field_v_imp_formula": "-kappa * e * sqrt(2 * x0 / m)"
+  },
+  "theorem": "T1"
+}

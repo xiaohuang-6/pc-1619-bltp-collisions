@@ -1,0 +1,30 @@
+{
+  "dps": 80,
+  "monotone_operator_and_n2_sharpening": {
+    "L_kernel_series_coeffs": {
+      "z0": "kappa**2/8",
+      "z1": "-kappa**4/96",
+      "z2": "kappa**6/3072"
+    },
+    "arb_monotone_residual_le": "1e-77",
+    "arb_monotone_sample_value": "0.001387687221910180179864339",
+    "jacobian_unit_vector_symmetric_psd": true,
+    "monotone_identity_exact": true,
+    "n2_outside_cone_set_empty": true,
+    "n2_repulsive_full3d_obstruction_criterion": "liminf_{h->0} (|b_{T-h}| - a_{T-h}) / h > 0 impossible",
+    "n2_sharpened_error_bound": "O(|w| + |z|)",
+    "n_ge_3_outside_cone_lipschitz": "1/(h*v_rel)"
+  },
+  "relativistic_cone_and_boost": {
+    "E_crit_parallel_lorentz_invariant": true,
+    "E_crit_transverse_at_beta_0p6": "0.8000000000000000000000000",
+    "E_crit_transverse_scaling": "E_crit * sqrt(1 - beta^2) = E_crit / gamma",
+    "GM_equals_gamma_m3_I": true,
+    "S_squared_equals_M": true,
+    "S_transforms_cone_to_unit_vector": true,
+    "com_mutual_cone_cancels": true,
+    "gamma_m3_at_beta_0p6": "0.5120000000000000000000000",
+    "rel_coeff_formula": "K*e1*e2*(1 - beta**2)**(3/2)*(m1 + m2)/(m1*m2)"
+  },
+  "theorem": "T3"
+}

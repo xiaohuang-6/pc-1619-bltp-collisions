@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.o
+cpp/bltp_check
+*.pdf
+*.png
+*.tmp
+.DS_Store
